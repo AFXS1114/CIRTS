@@ -8,12 +8,14 @@ import ApplicationDetails from './pages/ApplicationDetails';
 import TransferQueue from './pages/TransferQueue';
 import SuccessPage from './pages/SuccessPage';
 import FromApp from './pages/FromApp';
+import SearchPage from './pages/SearchPage';
 
 function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<SearchPage />} />
+        <Route path="/landing" element={<LandingPage />} />
         <Route path="/register" element={<RegistrationForm />} />
         <Route path="/success" element={<SuccessPage />} />
         <Route path="/admin/login" element={<AdminLogin />} />

@@ -59,6 +59,7 @@ const FromApp = () => {
     photo_url: '',
     af_url: '',
     sign_url: '',
+    remarks: '',
   });
 
   // Image preview modal
@@ -182,6 +183,7 @@ const FromApp = () => {
       photo_url: client.photo_url || '',
       af_url: client.af_url || '',
       sign_url: client.sign_url || '',
+      remarks: client.remarks || '',
     });
     setOpenEdit(true);
   };
@@ -200,6 +202,7 @@ const FromApp = () => {
         photo_url: formData.photo_url || null,
         af_url: formData.af_url,
         sign_url: formData.sign_url || null,
+        remarks: formData.remarks || null,
       })
       .eq('id', selectedClient.id);
 
@@ -502,6 +505,18 @@ const FromApp = () => {
               onChange={handleFormChange}
               fullWidth
               size="small"
+            />
+
+            <TextField
+              label="Remarks"
+              name="remarks"
+              value={formData.remarks}
+              onChange={handleFormChange}
+              fullWidth
+              size="small"
+              multiline
+              minRows={2}
+              maxRows={4}
             />
           </Box>
         </DialogContent>
